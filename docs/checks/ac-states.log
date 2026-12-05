@@ -1,0 +1,10 @@
+# AC | item | expected | actual | evidence
+AC1 | role:sales_rep_a | role=sales_rep_a | role=sales_rep_a, account=acct-sales-a, token_prefix=eyJleH | docs/checks/screenshots/role-sales_rep_a.png
+AC1 | role:sales_rep_b | role=sales_rep_b | role=sales_rep_b, account=acct-sales-b, token_prefix=eyJleH | docs/checks/screenshots/role-sales_rep_b.png
+AC1 | role:ops_lead | role=ops_lead | role=ops_lead, account=acct-ops-lead, token_prefix=eyJleH | docs/checks/screenshots/role-ops_lead.png
+AC1 | role:site_head | role=site_head | role=site_head, account=acct-site-head, token_prefix=eyJleH | docs/checks/screenshots/role-site_head.png
+AC1 | role:member_manager | role=member_manager | role=member_manager, account=acct-member-manager, token_prefix=eyJleH | docs/checks/screenshots/role-member_manager.png
+AC1 | role:front_desk | role=front_desk | role=front_desk, account=acct-front-desk, token_prefix=eyJleH | docs/checks/screenshots/role-front_desk.png
+AC1 | role:finance | role=finance | role=finance, account=acct-finance, token_prefix=eyJleH | docs/checks/screenshots/role-finance.png
+AC1 | role:admin | role=admin | role=admin, account=acct-admin, token_prefix=eyJleH | docs/checks/screenshots/role-admin.png
+AC4 | mini_member(certified=False) | certified=false | certified=False, status=not_submitted | docs/checks/mini-member-states.log

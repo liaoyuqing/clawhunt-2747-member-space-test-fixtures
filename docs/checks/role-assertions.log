@@ -1,11 +1,11 @@
 role,expected_role,observed_role,token_prefix,source,login_count,status
 sales_rep_a|sales_rep_a|sales_rep_a|eyJleH|login:cached token expired 120s ago|9|pass
-sales_rep_b|sales_rep_b|sales_rep_b|eyJleH|login:cached origin is stale (http://127.0.0.1:56921)|10|pass
+sales_rep_b|sales_rep_b|sales_rep_b|eyJleH|login:no cached storageState|10|pass
 ops_lead|ops_lead|ops_lead|eyJleH|cache|10|pass
-site_head|site_head|site_head|eyJleH|login:cached origin is stale (http://127.0.0.1:56921)|11|pass
-member_manager|member_manager|member_manager|eyJleH|login:cached origin is stale (http://127.0.0.1:56921)|12|pass
+site_head|site_head|site_head|eyJleH|login:no cached storageState|11|pass
+member_manager|member_manager|member_manager|eyJleH|login:no cached storageState|12|pass
 front_desk|front_desk|front_desk|eyJleH|login:server rejected the cached token|12|pass
-finance|finance|finance|eyJleH|login:cached origin is stale (http://127.0.0.1:56921)|12|pass
+finance|finance|finance|eyJleH|login:no cached storageState|12|pass
 admin|admin|admin|eyJleH|login:cached origin is stale (http://stub.invalid)|12|pass
 mini_member|certified=True|certified=True|eyJleH|exchange|12|pass
 mini_member|certified=False|certified=False|eyJleH|exchange|12|pass

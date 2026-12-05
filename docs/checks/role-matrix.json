@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T13:03:58",
+  "generated_at": "2026-12-05T13:14:12",
   "rows": [
     {
       "role": "sales_rep_a",
@@ -15,7 +15,7 @@
       "expected_role": "sales_rep_b",
       "observed_role": "sales_rep_b",
       "token_prefix": "eyJleH",
-      "source": "login:cached origin is stale (http://127.0.0.1:56921)",
+      "source": "login:no cached storageState",
       "login_count": 10,
       "status": "pass"
     },
@@ -33,7 +33,7 @@
       "expected_role": "site_head",
       "observed_role": "site_head",
       "token_prefix": "eyJleH",
-      "source": "login:cached origin is stale (http://127.0.0.1:56921)",
+      "source": "login:no cached storageState",
       "login_count": 11,
       "status": "pass"
     },
@@ -42,7 +42,7 @@
       "expected_role": "member_manager",
       "observed_role": "member_manager",
       "token_prefix": "eyJleH",
-      "source": "login:cached origin is stale (http://127.0.0.1:56921)",
+      "source": "login:no cached storageState",
       "login_count": 12,
       "status": "pass"
     },
@@ -60,7 +60,7 @@
       "expected_role": "finance",
       "observed_role": "finance",
       "token_prefix": "eyJleH",
-      "source": "login:cached origin is stale (http://127.0.0.1:56921)",
+      "source": "login:no cached storageState",
       "login_count": 12,
       "status": "pass"
     },

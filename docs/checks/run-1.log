@@ -1,0 +1,5 @@
+# run 1 cold cache
+[1/3] python -m pytest
+[2/3] node --test mini
+[2b/3] git-tracked credential scan
+[3/3] summary

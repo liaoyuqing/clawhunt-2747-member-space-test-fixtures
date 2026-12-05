@@ -1,0 +1,9 @@
+check=ac2-cache-across-processes
+stub_base_url_logged_as=http://127.0.0.1:49856
+run1=[fixtures] cache miss role=sales_rep_a (no cached storageState)
+[fixtures] as_role=sales_rep_a source=login:no cached storageState token=eyJleH...(266 chars) expires_at=1796448080
+run=1 role=sales_rep_a source=login:no cached storageState role_from_api=sales_rep_a token_prefix=eyJleH login_count=1
+run2=[fixtures] reused storageState role=sales_rep_a token=eyJleH...(266 chars) (cached token valid for 894s)
+[fixtures] as_role=sales_rep_a source=cache token=eyJleH...(266 chars) expires_at=1796448080
+run=2 role=sales_rep_a source=cache role_from_api=sales_rep_a token_prefix=eyJleH login_count=0
+result=pass

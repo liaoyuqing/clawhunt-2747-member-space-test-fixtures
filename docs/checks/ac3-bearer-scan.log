@@ -1,0 +1,54 @@
+check=ac3-repository-hygiene
+tracked_text_files=42
+bearer_literal_hits=0
+credential_hits=0
+long_opaque_runs=0
+auth_dir_in_check=ac3-repository-hygiene
+tracked_text_files=42
+bearer_literal_hits=0
+credential_hits=0
+long_opaque_runs=0
+auth_dir_in_gitignore=true
+auth_artifacts_tracked=0
+result=pass
+
+exit=0 elapsed=0.4s
+arer=0 cred=0 opaque=0
+  app/security.py bearer=0 cred=0 opaque=0
+  app/seed.py bearer=0 cred=0 opaque=0
+  app/settings.py bearer=0 cred=0 opaque=0
+  app/static/index.html bearer=0 cred=0 opaque=0
+  app/store.py bearer=0 cred=0 opaque=0
+  docs/checks/mini-node-test.log bearer=0 cred=0 opaque=0
+  docs/checks/pytest.log bearer=0 cred=0 opaque=0
+  docs/checks/role-assertions.log bearer=0 cred=0 opaque=0
+  docs/checks/role-matrix.json bearer=0 cred=0 opaque=0
+  docs/checks/stub-for-node.err.log bearer=0 cred=0 opaque=0
+  docs/checks/stub-for-node.log bearer=0 cred=0 opaque=0
+  docs/checks/stub-prod.log bearer=0 cred=0 opaque=0
+  docs/checks/stub-test.log bearer=0 cred=0 opaque=0
+  docs/checks/summary.json bearer=0 cred=0 opaque=0
+  mini/README.md bearer=0 cred=0 opaque=0
+  mini/src/session.ts bearer=0 cred=0 opaque=0
+  mini/src/types.ts bearer=0 cred=0 opaque=0
+  mini/tests/fixture.test.ts bearer=0 cred=0 opaque=0
+  mini/tests/pattern.test.ts bearer=0 cred=0 opaque=0
+  package-lock.json bearer=0 cred=0 opaque=0
+  package.json bearer=0 cred=0 opaque=0
+  pytest.ini bearer=0 cred=0 opaque=0
+  requirements.txt bearer=0 cred=0 opaque=0
+  scripts/run_checks.py bearer=0 cred=0 opaque=0
+  scripts/run_stub.py bearer=0 cred=0 opaque=0
+  scripts/scan_tokens.py bearer=0 cred=0 opaque=0
+  tests/__init__.py bearer=0 cred=0 opaque=0
+  tests/conftest.py bearer=0 cred=0 opaque=0
+  tests/support.py bearer=0 cred=0 opaque=0
+  tests/test_cache_reuse.py bearer=0 cred=0 opaque=0
+  tests/test_env_isolation.py bearer=0 cred=0 opaque=0
+  tests/test_evidence_matrix.py bearer=0 cred=0 opaque=0
+  tests/test_log_masking.py bearer=0 cred=0 opaque=0
+  tests/test_mini_member.py bearer=0 cred=0 opaque=0
+  tests/test_readme_contract.py bearer=0 cred=0 opaque=0
+  tests/test_repo_hygiene.py bearer=0 cred=0 opaque=0
+  tests/test_roles_me.py bearer=0 cred=0 opaque=0
+  tsconfig.json bearer=0 cred=0 opaque=0

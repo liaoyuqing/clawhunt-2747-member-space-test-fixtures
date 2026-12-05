@@ -34,6 +34,7 @@ def main() -> int:
     CHECKS.mkdir(parents=True, exist_ok=True)
     pytest_log = CHECKS / "pytest.log"
     node_log = CHECKS / "mini-node-test.log"
+    scan_log = CHECKS / "ac3-bearer-scan.log"
 
     print("[1/3] python -m pytest", flush=True)
     pytest_code = run([sys.executable, "-m", "pytest", "-v"], log=pytest_log)
@@ -60,6 +61,20 @@ def main() -> int:
             if stub.poll() is not None:
                 break
             time.sleep(0.2)
+        if base_url:
+            import httpx
+
+            health_deadline = time.time() + 60
+            healthy = False
+            while time.time() < health_deadline:
+                try:
+                    if httpx.get(base_url + "/healthz", timeout=1.0).status_code == 200:
+                        healthy = True
+                        break
+                except httpx.HTTPError:
+                    time.sleep(0.1)
+            if not healthy:
+                base_url = ""
         if not base_url:
             print("stub for node tests did not become ready", file=sys.stderr)
             node_code = 1
@@ -73,16 +88,26 @@ def main() -> int:
         except subprocess.TimeoutExpired:
             stub.kill()
 
+    print("[2b/3] git-tracked credential scan", flush=True)
+    scan_code = run([sys.executable, str(ROOT / "scripts" / "scan_tokens.py")], log=scan_log)
+    if scan_code != 0:
+        print("credential scan reported findings; see " + str(scan_log), file=sys.stderr)
+
     print("[3/3] summary", flush=True)
     summary = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "python": sys.version.split()[0],
         "pytest_exit": pytest_code,
         "node_test_exit": node_code,
-        "logs": {"pytest": "docs/checks/pytest.log", "node": "docs/checks/mini-node-test.log"},
+        "scan_exit": scan_code,
+        "logs": {
+            "pytest": "docs/checks/pytest.log",
+            "node": "docs/checks/mini-node-test.log",
+            "scan": "docs/checks/ac3-bearer-scan.log",
+        },
     }
     (CHECKS / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    return 0 if pytest_code == 0 and node_code == 0 else 1
+    return 0 if pytest_code == 0 and node_code == 0 and scan_code == 0 else 1
 
 
 if __name__ == "__main__":
