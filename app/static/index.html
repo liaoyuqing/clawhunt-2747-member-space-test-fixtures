@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>会员空间平台 · 夹具桩</title>
+    <style>
+      body { font-family: system-ui, "Microsoft YaHei", sans-serif; margin: 2rem auto; max-width: 46rem; color: #1f2329; }
+      main { border: 1px solid #e7e9ec; border-radius: 8px; padding: 1.5rem 1.75rem; }
+      dl { display: grid; grid-template-columns: 8rem 1fr; gap: .4rem 1rem; }
+      dt { color: #6b7280; }
+      dd { margin: 0; font-weight: 600; }
+      .badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; background: #eef4ff; color: #2b5fd9; font-size: .85rem; }
+      .muted { color: #9aa1ab; font-size: .85rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>会员空间平台 · 身份夹具桩</h1>
+      <p class="muted">本页只读取当前会话的 /api/me 结果，用于验证浏览器上下文中的登录态。</p>
+      <p id="status" data-testid="status">正在读取 /api/me …</p>
+      <dl id="profile" hidden>
+        <dt>账号</dt><dd data-testid="account-id"></dd>
+        <dt>角色</dt><dd><span class="badge" data-testid="role"></span></dd>
+        <dt>姓名</dt><dd data-testid="display-name"></dd>
+        <dt>组织</dt><dd data-testid="org-id"></dd>
+        <dt>会所</dt><dd data-testid="site-id"></dd>
+      </dl>
+    </main>
+    <script>
+      (function () {
+        var key = "ms.token";
+        var token = window.localStorage.getItem(key) || "";
+        var status = document.getElementById("status");
+        if (!token) {
+          status.textContent = "浏览器上下文里没有登录 token";
+          status.setAttribute("data-state", "anonymous");
+          return;
+        }
+        fetch("/api/me", { headers: { Authorization: "Bearer " + token } })
+          .then(function (response) {
+            if (!response.ok) { throw new Error("HTTP " + response.status); }
+            return response.json();
+          })
+          .then(function (me) {
+            document.querySelector("[data-testid=account-id]").textContent = me.account_id;
+            document.querySelector("[data-testid=role]").textContent = me.role;
+            document.querySelector("[data-testid=display-name]").textContent = me.display_name;
+            document.querySelector("[data-testid=org-id]").textContent = me.org_id;
+            document.querySelector("[data-testid=site-id]").textContent = me.site_id;
+            document.getElementById("profile").hidden = false;
+            status.textContent = "已登录：" + me.role;
+            status.setAttribute("data-state", "authenticated");
+          })
+          .catch(function (error) {
+            status.textContent = "/api/me 调用失败：" + error.message;
+            status.setAttribute("data-state", "error");
+          });
+      })();
+    </script>
+  </body>
+</html>

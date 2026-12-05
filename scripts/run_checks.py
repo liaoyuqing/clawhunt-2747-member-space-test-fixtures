@@ -1,0 +1,87 @@
+"""One-command reproduction: stub backend -> pytest -> node --test -> evidence.
+
+Starts no long-lived services: the pytest suite itself launches the stub on an
+ephemeral loopback port. This script only (1) checks the toolchain, (2) runs the
+Python suite, (3) starts a second stub for the TypeScript fixture tests, and
+(4) writes docs/checks/summary.json plus the two raw logs.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CHECKS = ROOT / "docs" / "checks"
+
+
+def run(argv: list[str], *, log: Path, env: dict[str, str] | None = None) -> int:
+    log.parent.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    with log.open("w", encoding="utf-8") as handle:
+        handle.write("$ " + " ".join(argv) + "\n")
+        handle.flush()
+        completed = subprocess.run(argv, cwd=str(ROOT), stdout=handle, stderr=subprocess.STDOUT, env=env)
+        handle.write("\nexit=" + str(completed.returncode) + " elapsed=" + str(round(time.time() - started, 1)) + "s\n")
+    return completed.returncode
+
+
+def main() -> int:
+    CHECKS.mkdir(parents=True, exist_ok=True)
+    pytest_log = CHECKS / "pytest.log"
+    node_log = CHECKS / "mini-node-test.log"
+
+    print("[1/3] python -m pytest", flush=True)
+    pytest_code = run([sys.executable, "-m", "pytest", "-v"], log=pytest_log)
+
+    print("[2/3] node --test mini", flush=True)
+    node_code = 0
+    stub = subprocess.Popen(
+        [sys.executable, str(ROOT / "scripts" / "run_stub.py"), "--ready-file", str(CHECKS / "mini-stub.ready.json")],
+        cwd=str(ROOT),
+        stdout=(CHECKS / "stub-for-node.log").open("w", encoding="utf-8"),
+        stderr=subprocess.STDOUT,
+        env={**os.environ, "MS_ENV": "test", "MS_TOKEN_SECRET": "node-suite-secret", "MS_TEST_PASSWORD": "node-suite-pw"},
+    )
+    ready = CHECKS / "mini-stub.ready.json"
+    try:
+        deadline = time.time() + 60
+        base_url = ""
+        while time.time() < deadline:
+            if ready.is_file():
+                base_url = json.loads(ready.read_text(encoding="utf-8"))["base_url"]
+                break
+            if stub.poll() is not None:
+                break
+            time.sleep(0.2)
+        if not base_url:
+            print("stub for node tests did not become ready", file=sys.stderr)
+            node_code = 1
+        else:
+            env = {**os.environ, "MS_STUB_BASE": base_url}
+            node_code = run(["node", "--test", "mini/tests/"], log=node_log, env=env)
+    finally:
+        stub.terminate()
+        try:
+            stub.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            stub.kill()
+
+    print("[3/3] summary", flush=True)
+    summary = {
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "python": sys.version.split()[0],
+        "pytest_exit": pytest_code,
+        "node_test_exit": node_code,
+        "logs": {"pytest": "docs/checks/pytest.log", "node": "docs/checks/mini-node-test.log"},
+    }
+    (CHECKS / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return 0 if pytest_code == 0 and node_code == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

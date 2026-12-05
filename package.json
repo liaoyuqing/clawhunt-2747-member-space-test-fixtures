@@ -1,0 +1,15 @@
+{
+  "name": "clawhunt-2747-mini-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "小程序端会员身份夹具（示例，联网到测试环境桩后端）",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:mini": "node --test mini/tests/*.test.ts",
+    "all": "npm run typecheck && npm run test:mini"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1"
+  }
+}

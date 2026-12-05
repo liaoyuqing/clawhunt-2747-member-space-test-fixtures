@@ -1,0 +1,23 @@
+# macOS / Linux
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# fixture cache: real session tokens live here, never commit it
+.auth/
+
+# stub run artifacts
+docs/checks/*.ready.json
+docs/checks/*.log.tmp
+node_modules/
+*.tsbuildinfo
+
+# playwright
+test-results/
+playwright-report/
