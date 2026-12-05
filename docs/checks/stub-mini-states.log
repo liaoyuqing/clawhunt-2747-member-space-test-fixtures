@@ -1,15 +1,15 @@
-# stub env=test started 2026-12-05T15:03:43
-INFO:     Started server process [30924]
+# stub env=test started 2026-12-05T15:13:31
+INFO:     Started server process [21892]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:51651 (Press CTRL+C to quit)
-{"event": "ready", "base_url": "http://127.0.0.1:51651", "env": "test", "pid": 30924}
-INFO:     127.0.0.1:51295 - "GET /healthz HTTP/1.1" 200 OK
-2026-12-05 15:03:45,436 INFO member_space.stub issued mini_member token for member-1001 -> eyJleH...
-2026-12-05 15:03:45,436 INFO member_space.stub mini exchange for member-1001 -> eyJleH...
-INFO:     127.0.0.1:49317 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49317 - "GET /api/mini/member/certification HTTP/1.1" 200 OK
-2026-12-05 15:03:45,683 INFO member_space.stub issued mini_member token for member-1002 -> eyJleH...
-2026-12-05 15:03:45,683 INFO member_space.stub mini exchange for member-1002 -> eyJleH...
-INFO:     127.0.0.1:49318 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49318 - "GET /api/mini/member/certification HTTP/1.1" 200 OK
+INFO:     Uvicorn running on http://127.0.0.1:51015 (Press CTRL+C to quit)
+{"event": "ready", "base_url": "http://127.0.0.1:51015", "env": "test", "pid": 21892}
+INFO:     127.0.0.1:51023 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-05 15:13:33,364 INFO member_space.stub issued mini_member token for member-1001 -> eyJleH...
+2026-12-05 15:13:33,364 INFO member_space.stub mini exchange for member-1001 -> eyJleH...
+INFO:     127.0.0.1:51024 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51024 - "GET /api/mini/member/certification HTTP/1.1" 200 OK
+2026-12-05 15:13:33,564 INFO member_space.stub issued mini_member token for member-1002 -> eyJleH...
+2026-12-05 15:13:33,564 INFO member_space.stub mini exchange for member-1002 -> eyJleH...
+INFO:     127.0.0.1:51025 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51025 - "GET /api/mini/member/certification HTTP/1.1" 200 OK

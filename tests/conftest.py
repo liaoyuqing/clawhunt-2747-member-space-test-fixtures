@@ -28,6 +28,7 @@ import secrets
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -158,7 +159,10 @@ def start_stub(env_name: str, log_path: Path) -> StubServer:
     env["MS_TOKEN_SECRET"] = secrets.token_urlsafe(32)
     env["MS_TEST_PASSWORD"] = password
     env["MS_TOKEN_TTL_SECONDS"] = env.get("MS_TOKEN_TTL_SECONDS", "900")
-    ready_file = log_path.with_suffix(".ready.json")
+    # The handshake file is an ephemeral run artifact: it lives in the system
+    # temp directory so no runtime file ever lands in docs/checks/ (and therefore
+    # never in the published tree).
+    ready_file = Path(tempfile.gettempdir()) / ("ms-ready-" + env_name + "-" + secrets.token_hex(6) + ".json")
     if ready_file.exists():
         ready_file.unlink()
     handle = log_path.open("w", encoding="utf-8")

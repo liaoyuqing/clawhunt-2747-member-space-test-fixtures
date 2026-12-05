@@ -1,53 +1,53 @@
-# stub env=test started 2026-12-05T15:03:24
-INFO:     Started server process [49872]
+# stub env=test started 2026-12-05T15:13:12
+INFO:     Started server process [48396]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:52414 (Press CTRL+C to quit)
-{"event": "ready", "base_url": "http://127.0.0.1:52414", "env": "test", "pid": 49872}
-INFO:     127.0.0.1:58986 - "GET /healthz HTTP/1.1" 200 OK
-2026-12-05 15:03:27,539 INFO member_space.stub issued user token for acct-sales-a -> eyJleH...
-INFO:     127.0.0.1:52709 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52715 - "GET /api/me HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59622 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59622 - "GET /api/me HTTP/1.1" 200 OK
-2026-12-05 15:03:29,348 INFO member_space.stub issued user token for acct-sales-b -> eyJleH...
-INFO:     127.0.0.1:59624 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59625 - "GET /api/me HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50359 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50359 - "GET /api/me HTTP/1.1" 200 OK
-2026-12-05 15:03:30,787 INFO member_space.stub issued user token for acct-ops-lead -> eyJleH...
-INFO:     127.0.0.1:64046 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50485 - "GET /api/me HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60234 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60234 - "GET /api/me HTTP/1.1" 200 OK
-2026-12-05 15:03:32,392 INFO member_space.stub issued user token for acct-site-head -> eyJleH...
-INFO:     127.0.0.1:60235 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60239 - "GET /api/me HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53031 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53031 - "GET /api/me HTTP/1.1" 200 OK
-2026-12-05 15:03:33,946 INFO member_space.stub issued user token for acct-member-manager -> eyJleH...
-INFO:     127.0.0.1:53037 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59124 - "GET /api/me HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52685 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52685 - "GET /api/me HTTP/1.1" 200 OK
-2026-12-05 15:03:35,565 INFO member_space.stub issued user token for acct-front-desk -> eyJleH...
-INFO:     127.0.0.1:52686 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52687 - "GET /api/me HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57258 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57258 - "GET /api/me HTTP/1.1" 200 OK
-2026-12-05 15:03:37,304 INFO member_space.stub issued user token for acct-finance -> eyJleH...
-INFO:     127.0.0.1:57262 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57265 - "GET /api/me HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58966 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58966 - "GET /api/me HTTP/1.1" 200 OK
-2026-12-05 15:03:39,014 INFO member_space.stub issued user token for acct-admin -> eyJleH...
-INFO:     127.0.0.1:58973 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58975 - "GET /api/me HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64041 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64041 - "GET /api/me HTTP/1.1" 200 OK
-2026-12-05 15:03:40,745 INFO member_space.stub issued mini_member token for member-1002 -> eyJleH...
-2026-12-05 15:03:40,746 INFO member_space.stub mini exchange for member-1002 -> eyJleH...
-INFO:     127.0.0.1:64042 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54708 - "GET / HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54708 - "GET /api/me HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54709 - "GET /api/mini/member/certification HTTP/1.1" 200 OK
+INFO:     Uvicorn running on http://127.0.0.1:64353 (Press CTRL+C to quit)
+{"event": "ready", "base_url": "http://127.0.0.1:64353", "env": "test", "pid": 48396}
+INFO:     127.0.0.1:64357 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-05 15:13:15,697 INFO member_space.stub issued user token for acct-sales-a -> eyJleH...
+INFO:     127.0.0.1:64365 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64369 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59020 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59020 - "GET /api/me HTTP/1.1" 200 OK
+2026-12-05 15:13:17,505 INFO member_space.stub issued user token for acct-sales-b -> eyJleH...
+INFO:     127.0.0.1:59021 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59028 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65533 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65533 - "GET /api/me HTTP/1.1" 200 OK
+2026-12-05 15:13:19,036 INFO member_space.stub issued user token for acct-ops-lead -> eyJleH...
+INFO:     127.0.0.1:65065 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65066 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55220 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55220 - "GET /api/me HTTP/1.1" 200 OK
+2026-12-05 15:13:20,741 INFO member_space.stub issued user token for acct-site-head -> eyJleH...
+INFO:     127.0.0.1:55221 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55222 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51122 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51122 - "GET /api/me HTTP/1.1" 200 OK
+2026-12-05 15:13:22,392 INFO member_space.stub issued user token for acct-member-manager -> eyJleH...
+INFO:     127.0.0.1:51123 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51124 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52800 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52800 - "GET /api/me HTTP/1.1" 200 OK
+2026-12-05 15:13:24,058 INFO member_space.stub issued user token for acct-front-desk -> eyJleH...
+INFO:     127.0.0.1:52804 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52806 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56523 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56523 - "GET /api/me HTTP/1.1" 200 OK
+2026-12-05 15:13:25,739 INFO member_space.stub issued user token for acct-finance -> eyJleH...
+INFO:     127.0.0.1:56537 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56538 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60859 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60859 - "GET /api/me HTTP/1.1" 200 OK
+2026-12-05 15:13:27,374 INFO member_space.stub issued user token for acct-admin -> eyJleH...
+INFO:     127.0.0.1:60860 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60861 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52316 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52316 - "GET /api/me HTTP/1.1" 200 OK
+2026-12-05 15:13:29,035 INFO member_space.stub issued mini_member token for member-1002 -> eyJleH...
+2026-12-05 15:13:29,035 INFO member_space.stub mini exchange for member-1002 -> eyJleH...
+INFO:     127.0.0.1:52317 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51010 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51010 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51011 - "GET /api/mini/member/certification HTTP/1.1" 200 OK

@@ -12,6 +12,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -51,11 +52,13 @@ def main() -> int:
 
     print("[2/3] node --test mini", flush=True)
     node_code = 0
-    ready = CHECKS / "mini-stub.ready.json"
+    # The handshake file is an ephemeral run artifact and stays in the system
+    # temp directory, so docs/checks/ only ever holds deliberate evidence.
+    ready = Path(tempfile.gettempdir()) / "ms-mini-stub-ready.json"
     if ready.exists():
         ready.unlink()  # never trust a ready file from a previous run
     stub = subprocess.Popen(
-        [sys.executable, str(ROOT / "scripts" / "run_stub.py"), "--ready-file", str(CHECKS / "mini-stub.ready.json")],
+        [sys.executable, str(ROOT / "scripts" / "run_stub.py"), "--ready-file", str(ready)],
         cwd=str(ROOT),
         stdout=(CHECKS / "stub-for-node.log").open("w", encoding="utf-8"),
         stderr=subprocess.STDOUT,

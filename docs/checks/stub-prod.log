@@ -1,12 +1,12 @@
-# stub env=prod started 2026-12-05T15:06:52
-INFO:     Started server process [15352]
+# stub env=prod started 2026-12-05T15:15:15
+INFO:     Started server process [24676]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:49987 (Press CTRL+C to quit)
-{"event": "ready", "base_url": "http://127.0.0.1:49987", "env": "prod", "pid": 15352}
-INFO:     127.0.0.1:65307 - "GET /healthz HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65312 - "POST /api/mini/auth/exchange HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:65313 - "POST /api/test/tokens HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:65314 - "GET /api/meta HTTP/1.1" 200 OK
-2026-12-05 15:06:55,730 INFO member_space.stub issued user token for acct-admin -> eyJleH...
-INFO:     127.0.0.1:65316 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     Uvicorn running on http://127.0.0.1:63978 (Press CTRL+C to quit)
+{"event": "ready", "base_url": "http://127.0.0.1:63978", "env": "prod", "pid": 24676}
+INFO:     127.0.0.1:63982 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63983 - "POST /api/mini/auth/exchange HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63984 - "POST /api/test/tokens HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63986 - "GET /api/meta HTTP/1.1" 200 OK
+2026-12-05 15:15:19,012 INFO member_space.stub issued user token for acct-admin -> eyJleH...
+INFO:     127.0.0.1:63989 - "POST /api/auth/login HTTP/1.1" 200 OK
