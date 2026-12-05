@@ -3,15 +3,17 @@ tracked_text_files=58
 bearer_literal_hits=0
 credential_hits=0
 long_opaque_runs=0
+auth_dir_in_check=ac3-repository-hygiene
+tracked_text_files=58
+bearer_literal_hits=0
+credential_hits=0
+long_opaque_runs=0
 auth_dir_in_gitignore=true
 auth_artifacts_tracked=0
 result=pass
 
-per-file:
-  .gitignore bearer=0 cred=0 opaque=0
-  README.md bearer=0 cred=0 opaque=0
-  app/__init__.py bearer=0 cred=0 opaque=0
-  app/main.py bearer=0 cred=0 opaque=0
+exit=0 elapsed=0.5s
+arer=0 cred=0 opaque=0
   app/security.py bearer=0 cred=0 opaque=0
   app/seed.py bearer=0 cred=0 opaque=0
   app/settings.py bearer=0 cred=0 opaque=0

@@ -1,23 +1,23 @@
-INFO:     Started server process [4032]
+INFO:     Started server process [44872]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:60184 (Press CTRL+C to quit)
-{"event": "ready", "base_url": "http://127.0.0.1:60184", "env": "test", "pid": 4032}
-INFO:     127.0.0.1:60195 - "GET /healthz HTTP/1.1" 200 OK
-2026-12-05 13:14:18,159 INFO member_space.stub issued mini_member token for member-1002 -> eyJleH...(272 chars)
-2026-12-05 13:14:18,159 INFO member_space.stub mini exchange for member-1002 -> eyJleH...(272 chars)
-INFO:     127.0.0.1:60203 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60204 - "GET /api/mini/member/certification HTTP/1.1" 200 OK
-2026-12-05 13:14:18,190 INFO member_space.stub issued mini_member token for member-1001 -> eyJleH...(272 chars)
-2026-12-05 13:14:18,190 INFO member_space.stub mini exchange for member-1001 -> eyJleH...(272 chars)
-INFO:     127.0.0.1:60203 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60204 - "GET /api/mini/member/certification HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60203 - "POST /api/mini/auth/exchange HTTP/1.1" 401 Unauthorized
-INFO:     127.0.0.1:60204 - "POST /api/mini/auth/exchange HTTP/1.1" 401 Unauthorized
-2026-12-05 13:14:18,219 INFO member_space.stub issued mini_member token for member-1002 -> eyJleH...(272 chars)
-2026-12-05 13:14:18,219 INFO member_space.stub mini exchange for member-1002 -> eyJleH...(272 chars)
-INFO:     127.0.0.1:60203 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
-2026-12-05 13:14:18,228 INFO member_space.stub issued mini_member token for member-1001 -> eyJleH...(272 chars)
-2026-12-05 13:14:18,229 INFO member_space.stub mini exchange for member-1001 -> eyJleH...(272 chars)
-INFO:     127.0.0.1:60204 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60203 - "GET /api/mini/member/me HTTP/1.1" 200 OK
+INFO:     Uvicorn running on http://127.0.0.1:54509 (Press CTRL+C to quit)
+{"event": "ready", "base_url": "http://127.0.0.1:54509", "env": "test", "pid": 44872}
+INFO:     127.0.0.1:49622 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-05 13:29:53,782 INFO member_space.stub issued mini_member token for member-1002 -> eyJleH...(272 chars)
+2026-12-05 13:29:53,783 INFO member_space.stub mini exchange for member-1002 -> eyJleH...(272 chars)
+INFO:     127.0.0.1:54248 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51404 - "GET /api/mini/member/certification HTTP/1.1" 200 OK
+2026-12-05 13:29:53,799 INFO member_space.stub issued mini_member token for member-1001 -> eyJleH...(272 chars)
+2026-12-05 13:29:53,799 INFO member_space.stub mini exchange for member-1001 -> eyJleH...(272 chars)
+INFO:     127.0.0.1:54248 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51404 - "GET /api/mini/member/certification HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54248 - "POST /api/mini/auth/exchange HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51404 - "POST /api/mini/auth/exchange HTTP/1.1" 401 Unauthorized
+2026-12-05 13:29:53,814 INFO member_space.stub issued mini_member token for member-1002 -> eyJleH...(272 chars)
+2026-12-05 13:29:53,815 INFO member_space.stub mini exchange for member-1002 -> eyJleH...(272 chars)
+INFO:     127.0.0.1:54248 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
+2026-12-05 13:29:53,819 INFO member_space.stub issued mini_member token for member-1001 -> eyJleH...(272 chars)
+2026-12-05 13:29:53,819 INFO member_space.stub mini exchange for member-1001 -> eyJleH...(272 chars)
+INFO:     127.0.0.1:51404 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54248 - "GET /api/mini/member/me HTTP/1.1" 200 OK

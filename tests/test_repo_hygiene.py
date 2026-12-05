@@ -24,7 +24,29 @@ TEXT_SUFFIXES = {".py", ".ts", ".js", ".json", ".md", ".txt", ".html", ".ini", "
 ALLOWED_DIRS = {"docs/checks/screenshots"}
 
 
+SKIP_DIRS = {".git", "node_modules", "__pycache__", ".pytest_cache", ".auth", ".venv", "venv"}
+
+
+def _walk_files() -> list[str]:
+    """Fallback listing for a plain tarball checkout that carries no .git."""
+    found: list[str] = []
+    for path in REPO_ROOT.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(REPO_ROOT).as_posix()
+        if any(part in SKIP_DIRS for part in rel.split("/")[:-1]):
+            continue
+        found.append(rel)
+    return sorted(found)
+
+
 def tracked_files() -> list[str]:
+    """Files git tracks; falls back to a tree walk when no git metadata exists.
+
+    A reviewer who downloads the anonymous codeload tarball has no .git, and the
+    AC3 scan must still be meaningful there, so an empty git listing is not
+    treated as "nothing to check".
+    """
     result = subprocess.run(
         ["git", "ls-files"],
         cwd=str(REPO_ROOT),
@@ -32,9 +54,10 @@ def tracked_files() -> list[str]:
         text=True,
         check=False,
     )
-    if result.returncode != 0:
-        pytest.skip("not a git checkout: " + result.stderr.strip())
-    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    names = [line.strip() for line in result.stdout.splitlines() if line.strip()] if result.returncode == 0 else []
+    if names:
+        return names
+    return _walk_files()
 
 
 def text_files() -> list[Path]:

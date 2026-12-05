@@ -23,11 +23,24 @@ CREDENTIALS = re.compile(r"(cph_|ghp_|gho_|ghs_|github_pat_)[A-Za-z0-9_]{10,}")
 LONG_OPAQUE = re.compile(r"[A-Za-z0-9_\-]{80,}")
 
 
+SKIP_DIRS = {".git", "node_modules", "__pycache__", ".pytest_cache", ".auth", ".venv", "venv"}
+
+
 def tracked() -> list[str]:
+    """Files git tracks; falls back to a tree walk for a plain tarball checkout."""
     result = subprocess.run(["git", "ls-files"], cwd=str(ROOT), capture_output=True, text=True, check=False)
-    if result.returncode != 0:
-        raise SystemExit("not a git checkout: " + result.stderr.strip())
-    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    names = [line.strip() for line in result.stdout.splitlines() if line.strip()] if result.returncode == 0 else []
+    if names:
+        return names
+    walked = []
+    for path in ROOT.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        if any(part in SKIP_DIRS for part in rel.split("/")[:-1]):
+            continue
+        walked.append(rel)
+    return sorted(walked)
 
 
 def main() -> int:

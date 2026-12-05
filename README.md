@@ -181,3 +181,4 @@ const body = await createMiniApi(session).certification();
 - 小程序端夹具只覆盖登录换 session 与认证状态读取；小程序页面渲染、组件交互不在本单范围。
 - 浏览器侧能力（storageState 复原、页面渲染截图）在本机 Playwright/Chromium 上真跑通过；无浏览器的机器上 pytest 会对浏览器相关断言跳过而不是伪造通过。
 - `docs/checks/` 下的日志是取证产物，其中的 token 一律只出现前 6 位（`eyJleH...`），完整 token 从未落盘。
+- AC3 的文件扫描优先用 `git ls-files`；下载匿名 tar.gz 的审核者没有 `.git`，此时自动退化为目录遍历（跳过 `.git/node_modules/__pycache__/.pytest_cache/.auth`），扫描结论不依赖是否有 git 元数据。

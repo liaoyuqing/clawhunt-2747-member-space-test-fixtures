@@ -1,17 +1,17 @@
 $ node --test mini/tests/
 [mini-fixture] login member=member-1002 certified=false token=eyJleH...(272 chars)
-✔ 未认证会员认证状态接口返回 certified=false (93.0914ms)
+✔ 未认证会员认证状态接口返回 certified=false (51.0436ms)
 [mini-fixture] login member=member-1001 certified=true token=eyJleH...(272 chars)
-✔ 已认证会员认证状态接口返回 certified=true (17.5306ms)
-✔ 测试登录码只认桩后端种下的两组，微信 code 一律 401 (13.3872ms)
+✔ 已认证会员认证状态接口返回 certified=true (8.4457ms)
+✔ 测试登录码只认桩后端种下的两组，微信 code 一律 401 (7.617ms)
 [mini-fixture] login member=member-1002 certified=false token=eyJleH...(272 chars)
-✔ token 只以六位前缀出现在日志里 (8.6273ms)
+✔ token 只以六位前缀出现在日志里 (4.2055ms)
 [mini-fixture] login member=member-1001 certified=true token=eyJleH...(272 chars)
-✔ 会话可写入小程序 storage 并从 storage 复原 (16.1438ms)
-✔ 接口不存在时抛错而不是静默降级 (2.2503ms)
-✔ 会话夹具不调用 wx.login (3.0787ms)
-✔ 源码里没有硬编码的 token 或密钥 (1.5182ms)
-✔ 小程序夹具使用 storage 键 ms.token，与 Python 侧一致 (0.6203ms)
+✔ 会话可写入小程序 storage 并从 storage 复原 (7.0723ms)
+✔ 接口不存在时抛错而不是静默降级 (0.9524ms)
+✔ 会话夹具不调用 wx.login (1.3918ms)
+✔ 源码里没有硬编码的 token 或密钥 (0.772ms)
+✔ 小程序夹具使用 storage 键 ms.token，与 Python 侧一致 (0.3182ms)
 ℹ tests 9
 ℹ suites 0
 ℹ pass 9
@@ -19,6 +19,6 @@ $ node --test mini/tests/
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 955.0223
+ℹ duration_ms 439.471
 
-exit=0 elapsed=1.5s
+exit=0 elapsed=0.7s
