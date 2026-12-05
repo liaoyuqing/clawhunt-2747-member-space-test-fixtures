@@ -63,7 +63,13 @@ app/                    桩后端（虚构数据的 FastAPI 实现）
   static/index.html     浏览器上下文里被打开的最小页面，用 localStorage token 调 /api/me
 scripts/
   run_stub.py           在随机回环端口启动桩后端，写出 ready 文件（不含密钥）
-  run_checks.py         一键复现：pytest → node --test → docs/checks/summary.json
+  run_checks.py         一键复现：pytest → node --test → 凭证扫描 → docs/checks/summary.json
+  scan_tokens.py        AC3 独立扫描：只扫 git 跟踪的文本，查 Bearer 长串与凭证前缀
+  cache_probe.py        单次进程：登录或复用缓存后退出（跨进程取证用）
+  cache_across_processes.py  两个独立进程证明 .auth 缓存跨进程复用
+  three_runs.py         连续三次冷缓存跑 run_checks，写 three-runs.json
+  capture_evidence.py   8 角色浏览器截图 + ac-states.log
+  mini_states.py        两个会员的认证状态快照
 tests/
   conftest.py           as_role / mini_member 夹具、AuthStore、storageState 缓存与重登
   test_roles_me.py      AC1：8 角色各一条用例
@@ -143,6 +149,12 @@ const body = await createMiniApi(session).certification();
 
 接入真实后端时只改 `tests/conftest.py` 里的 `AuthStore._post()` 与两个路径常量，用例与断言不用动。
 
+相邻工单的 mock 对接点（本单只提供夹具与桩，不实现相邻工单的业务）：
+
+- 前端工单要“以某角色登录后打开页面”时，直接用 `as_role("<role>")` 拿 `context`/`new_page()`，无需自己写登录。
+- 小程序工单要“以未认证/已认证会员身份”时，用 `mini_member(certified=False/True)`，它的 token 由 `POST /api/mini/auth/exchange` 换得。
+- 任何工单需要“换一个后端地址”时，只改 `scripts/run_stub.py` 的启动方式或 `AuthStore._post()` 的目标常量，夹具契约不变。
+
 ## 7. 证据
 
 `python scripts/run_checks.py` 会在 `docs/checks/` 下生成；另有三个可单独运行的取证脚本：
@@ -167,3 +179,5 @@ const body = await createMiniApi(session).certification();
 - 桩后端是进程内的虚构实现，不连数据库；它验证的是「夹具契约」，不是业务规则。
 - `.auth/` 里的 token 是桩后端用进程级随机密钥签的，进程重启后旧缓存必然失效并触发一次重登，这是预期行为。
 - 小程序端夹具只覆盖登录换 session 与认证状态读取；小程序页面渲染、组件交互不在本单范围。
+- 浏览器侧能力（storageState 复原、页面渲染截图）在本机 Playwright/Chromium 上真跑通过；无浏览器的机器上 pytest 会对浏览器相关断言跳过而不是伪造通过。
+- `docs/checks/` 下的日志是取证产物，其中的 token 一律只出现前 6 位（`eyJleH...`），完整 token 从未落盘。
