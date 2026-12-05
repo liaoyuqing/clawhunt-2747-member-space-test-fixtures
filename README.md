@@ -10,6 +10,13 @@
 
 所有账号、会所、会员都是虚构数据，仓库内不含任何真实个人信息、企业名称或客户名称。
 
+## 仓库与版本
+
+- 仓库地址：https://github.com/liaoyuqing/clawhunt-2747-member-space-fixtures （公开仓库，未登录即可匿名读取）
+- 交付快照提交：`ac3b05ad417b029a3ed2c64db86991c435b48f44`（本仓库首个交付提交，包含全部夹具代码、用例与证据；其后可能还有仅刷新文档与证据日志的提交，夹具代码与用例文件未改动）
+- 最新提交列表：https://github.com/liaoyuqing/clawhunt-2747-member-space-fixtures/commits/main
+- 匿名可读实测（两次都返回 HTTP 200）：`https://codeload.github.com/liaoyuqing/clawhunt-2747-member-space-fixtures/tar.gz/refs/heads/main` 与 `https://raw.githubusercontent.com/liaoyuqing/clawhunt-2747-member-space-fixtures/main/README.md`
+
 ---
 
 ## 1. 依赖
@@ -182,3 +189,4 @@ const body = await createMiniApi(session).certification();
 - 浏览器侧能力（storageState 复原、页面渲染截图）在本机 Playwright/Chromium 上真跑通过；无浏览器的机器上 pytest 会对浏览器相关断言跳过而不是伪造通过。
 - `docs/checks/` 下的日志是取证产物，其中的 token 一律只出现前 6 位（`eyJleH...`），完整 token 从未落盘。
 - AC3 的文件扫描优先用 `git ls-files`；下载匿名 tar.gz 的审核者没有 `.git`，此时自动退化为目录遍历（跳过 `.git/node_modules/__pycache__/.pytest_cache/.auth`），扫描结论不依赖是否有 git 元数据。
+- `docs/checks/` 里的 3 个 `*.ready.json` 是桩进程启动时的手写握手快照，只含 `127.0.0.1` 上的临时端口与进程号，不含 token、密钥或任何外部地址，保留下来是为了让「桩当时确实起来了」可追溯。

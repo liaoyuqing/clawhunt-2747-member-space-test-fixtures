@@ -12,7 +12,7 @@ auth_dir_in_gitignore=true
 auth_artifacts_tracked=0
 result=pass
 
-exit=0 elapsed=0.5s
+exit=0 elapsed=0.2s
 arer=0 cred=0 opaque=0
   app/security.py bearer=0 cred=0 opaque=0
   app/seed.py bearer=0 cred=0 opaque=0
