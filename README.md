@@ -189,4 +189,4 @@ const body = await createMiniApi(session).certification();
 - 浏览器侧能力（storageState 复原、页面渲染截图）在本机 Playwright/Chromium 上真跑通过；无浏览器的机器上 pytest 会对浏览器相关断言跳过而不是伪造通过。
 - `docs/checks/` 下的日志是取证产物，其中的 token 一律只出现前 6 位（`eyJleH...`），完整 token 从未落盘。
 - AC3 的文件扫描优先用 `git ls-files`；下载匿名 tar.gz 的审核者没有 `.git`，此时自动退化为目录遍历（跳过 `.git/node_modules/__pycache__/.pytest_cache/.auth`），扫描结论不依赖是否有 git 元数据。
-- `docs/checks/` 里的 3 个 `*.ready.json` 是桩进程启动时的手写握手快照，只含 `127.0.0.1` 上的临时端口与进程号，不含 token、密钥或任何外部地址，保留下来是为了让「桩当时确实起来了」可追溯。
+- 桩进程启动时写的 `docs/checks/*.ready.json` 握手快照只含 `127.0.0.1` 上的临时端口与进程号（不含 token 或密钥），且已被 `.gitignore` 排除，不会进入仓库；`python scripts/run_checks.py` 在本地重跑后会重新生成。
