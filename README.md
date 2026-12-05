@@ -13,7 +13,7 @@
 ## 仓库与版本
 
 - 仓库地址：https://github.com/liaoyuqing/clawhunt-2747-member-space-test-fixtures （公开仓库，未登录即可匿名读取）
-- 交付快照提交：见本仓库 `main` 分支的首个提交（本仓库为新仓库，仅一条交付提交，含全部夹具代码、用例与证据）
+- 交付快照提交：`main` 分支 HEAD（提交列表见下一行；本次交付正文记录了交付时的 HEAD commit sha，其后如只有刷新文档与证据日志的提交，夹具代码与用例文件不变）
 - 最新提交列表：https://github.com/liaoyuqing/clawhunt-2747-member-space-test-fixtures/commits/main
 - 匿名可读实测（两次都返回 HTTP 200）：`https://codeload.github.com/liaoyuqing/clawhunt-2747-member-space-test-fixtures/tar.gz/refs/heads/main` 与 `https://raw.githubusercontent.com/liaoyuqing/clawhunt-2747-member-space-test-fixtures/main/README.md`
 
