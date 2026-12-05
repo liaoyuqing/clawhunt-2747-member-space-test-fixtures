@@ -209,7 +209,7 @@ class AuthSession:
 
     @property
     def base_url(self) -> str:
-        return self.store.base_url
+        return str(self.store.base_url)
 
     def api_me(self) -> dict[str, Any]:
         response = self.client.get("/api/me")
@@ -217,15 +217,15 @@ class AuthSession:
         return response.json()
 
     def request(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
-        """Send a request; on 401 log in once and retry (server-side revocation)."""
+        """Send a request; on 401 log in once and retry (server-side revocation).
+
+        The renewal happens in place so this session keeps working: the point of
+        the drill is a token the clock still accepts but the server has revoked.
+        """
         response = self.client.request(method, url, **kwargs)
         if response.status_code != 401:
             return response
-        renewed = self.store.login(self.role, reason="server rejected the cached token")
-        self.token = renewed.token
-        self.expires_at = renewed.expires_at
-        self.source = renewed.source
-        self.client.headers["Authorization"] = "bearer " + self.token
+        self.store.renew_in_place(self, reason="server rejected the cached token")
         return self.client.request(method, url, **kwargs)
 
     def new_page(self) -> Any:
@@ -263,7 +263,7 @@ class MiniSession:
 
     @property
     def base_url(self) -> str:
-        return self.client.base_url
+        return str(self.client.base_url)
 
     def certification(self) -> dict[str, Any]:
         response = self.client.get("/api/mini/member/certification")
@@ -408,6 +408,21 @@ class AuthStore:
                 return self._open(role, token, expires_at, "cache")
         _log("cache miss role=%s (%s)" % (role, why))
         return self.login(role, reason=why)
+
+    def renew_in_place(self, session: AuthSession, *, reason: str) -> AuthSession:
+        """Log the given role in again and rebind the *same* client and cache."""
+        response = self._post("/api/auth/login", {"username": session.role, "password": self.server.password})
+        if response.status_code != 200:
+            raise AssertionError("renewal failed for " + session.role + ": " + str(response.status_code) + " " + response.text)
+        payload = response.json()
+        self.login_count += 1
+        session.token = str(payload["token"])
+        session.expires_at = int(payload["expires_at"])
+        session.source = "login:" + reason
+        session.client.headers["Authorization"] = "bearer " + session.token
+        write_storage_state(session.storage_state_path, storage_state_for(self.base_url, session.token))
+        _log("renewed in place role=%s token=%s" % (session.role, session.preview))
+        return session
 
     def adopt(self, role: str, token: str, source: str) -> AuthSession:
         """Install a caller-supplied token (used by the expiry-rollback cases)."""

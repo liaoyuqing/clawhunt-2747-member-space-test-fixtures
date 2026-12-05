@@ -1,4 +1,95 @@
 {
-  "generated_at": "2026-12-05T12:52:43",
-  "rows": []
+  "generated_at": "2026-12-05T13:03:58",
+  "rows": [
+    {
+      "role": "sales_rep_a",
+      "expected_role": "sales_rep_a",
+      "observed_role": "sales_rep_a",
+      "token_prefix": "eyJleH",
+      "source": "login:cached token expired 120s ago",
+      "login_count": 9,
+      "status": "pass"
+    },
+    {
+      "role": "sales_rep_b",
+      "expected_role": "sales_rep_b",
+      "observed_role": "sales_rep_b",
+      "token_prefix": "eyJleH",
+      "source": "login:cached origin is stale (http://127.0.0.1:56921)",
+      "login_count": 10,
+      "status": "pass"
+    },
+    {
+      "role": "ops_lead",
+      "expected_role": "ops_lead",
+      "observed_role": "ops_lead",
+      "token_prefix": "eyJleH",
+      "source": "cache",
+      "login_count": 10,
+      "status": "pass"
+    },
+    {
+      "role": "site_head",
+      "expected_role": "site_head",
+      "observed_role": "site_head",
+      "token_prefix": "eyJleH",
+      "source": "login:cached origin is stale (http://127.0.0.1:56921)",
+      "login_count": 11,
+      "status": "pass"
+    },
+    {
+      "role": "member_manager",
+      "expected_role": "member_manager",
+      "observed_role": "member_manager",
+      "token_prefix": "eyJleH",
+      "source": "login:cached origin is stale (http://127.0.0.1:56921)",
+      "login_count": 12,
+      "status": "pass"
+    },
+    {
+      "role": "front_desk",
+      "expected_role": "front_desk",
+      "observed_role": "front_desk",
+      "token_prefix": "eyJleH",
+      "source": "login:server rejected the cached token",
+      "login_count": 12,
+      "status": "pass"
+    },
+    {
+      "role": "finance",
+      "expected_role": "finance",
+      "observed_role": "finance",
+      "token_prefix": "eyJleH",
+      "source": "login:cached origin is stale (http://127.0.0.1:56921)",
+      "login_count": 12,
+      "status": "pass"
+    },
+    {
+      "role": "admin",
+      "expected_role": "admin",
+      "observed_role": "admin",
+      "token_prefix": "eyJleH",
+      "source": "login:cached origin is stale (http://stub.invalid)",
+      "login_count": 12,
+      "status": "pass"
+    },
+    {
+      "role": "mini_member",
+      "expected_role": "certified=True",
+      "observed_role": "certified=True",
+      "token_prefix": "eyJleH",
+      "source": "exchange",
+      "login_count": 12,
+      "status": "pass"
+    },
+    {
+      "role": "mini_member",
+      "expected_role": "certified=False",
+      "observed_role": "certified=False",
+      "token_prefix": "eyJleH",
+      "source": "exchange",
+      "login_count": 12,
+      "status": "pass"
+    }
+  ]
 }

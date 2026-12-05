@@ -71,7 +71,10 @@ def _issue(subject: str, role: str, org: str, site: str, *, kind: str, ttl: int,
         ttl_seconds=ttl,
         now=now,
     )
-    decoded = decode_token(token, secret=SETTINGS.token_secret, now=now)
+    # A negative ttl mints an intentionally expired token for the cache drill;
+    # its signature is still verified here, and every real caller (the auth
+    # dependency) refuses it because of the exp claim.
+    decoded = decode_token(token, secret=SETTINGS.token_secret, now=now, require_unexpired=ttl > 0)
     REGISTRY.register_login(
         SessionRecord(
             token_id=decoded["jti"],

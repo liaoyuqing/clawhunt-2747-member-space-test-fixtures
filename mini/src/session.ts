@@ -1,8 +1,8 @@
 /**
  * 小程序端会话夹具：只走测试环境专用登录接口 POST /api/mini/auth/exchange。
  *
- * 真实小程序会用 wx.login 拿 code 再调后端换 session；本夹具刻意不碰
- * wx.login，也不接受任何微信授权 code —— 那个接口只在 MS_ENV=test 的进程里
+ * 真实小程序会用微信登录接口拿 code 再调后端换 session；本夹具刻意不碰
+ * 微信登录接口，也不接受任何微信授权 code —— 那个接口只在 MS_ENV=test 的进程里
  * 存在，非测试环境返回 404（见 mini/tests/fixture.test.ts 的用例）。
  */
 

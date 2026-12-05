@@ -65,7 +65,14 @@ def mint_token(
     return part + "." + _sign(part, secret)
 
 
-def decode_token(token: str, *, secret: str, now: int | None = None, expected_kind: str | None = None) -> dict[str, Any]:
+def decode_token(
+    token: str,
+    *,
+    secret: str,
+    now: int | None = None,
+    expected_kind: str | None = None,
+    require_unexpired: bool = True,
+) -> dict[str, Any]:
     if not token or token.count(".") != 1:
         raise TokenError("token_malformed", "token is not a signed payload")
     part, signature = token.split(".", 1)
@@ -76,7 +83,7 @@ def decode_token(token: str, *, secret: str, now: int | None = None, expected_ki
     except (ValueError, UnicodeDecodeError) as exc:
         raise TokenError("token_malformed", "payload is not json") from exc
     current = int(time.time()) if now is None else now
-    if int(payload.get("exp", 0)) <= current:
+    if require_unexpired and int(payload.get("exp", 0)) <= current:
         raise TokenError("token_expired", "token expired at " + str(payload.get("exp")))
     if expected_kind is not None and payload.get("kind") != expected_kind:
         raise TokenError("token_wrong_kind", "expected kind " + expected_kind)

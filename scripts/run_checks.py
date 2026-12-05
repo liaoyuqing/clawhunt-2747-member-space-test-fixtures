@@ -40,6 +40,9 @@ def main() -> int:
 
     print("[2/3] node --test mini", flush=True)
     node_code = 0
+    ready = CHECKS / "mini-stub.ready.json"
+    if ready.exists():
+        ready.unlink()  # never trust a ready file from a previous run
     stub = subprocess.Popen(
         [sys.executable, str(ROOT / "scripts" / "run_stub.py"), "--ready-file", str(CHECKS / "mini-stub.ready.json")],
         cwd=str(ROOT),
@@ -47,7 +50,6 @@ def main() -> int:
         stderr=subprocess.STDOUT,
         env={**os.environ, "MS_ENV": "test", "MS_TOKEN_SECRET": "node-suite-secret", "MS_TEST_PASSWORD": "node-suite-pw"},
     )
-    ready = CHECKS / "mini-stub.ready.json"
     try:
         deadline = time.time() + 60
         base_url = ""

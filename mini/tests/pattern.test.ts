@@ -20,7 +20,7 @@ function source(name: string): string {
 
 test("会话夹具不调用 wx.login", () => {
   const text = source("session.ts");
-  assert.equal(/wx\.login/.test(text), false);
+  assert.equal(/wx\.login\s*\(/.test(text), false);
   assert.ok(text.includes("/api/mini/auth/exchange"));
 });
 

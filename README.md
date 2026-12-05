@@ -1,0 +1,162 @@
+# 会员空间平台 · 多角色登录态夹具与小程序会员身份夹具（工单 2747）
+
+本仓库是**测试基础设施**：一套 pytest 夹具 + 一套小程序端 TypeScript 夹具，让端到端用例可以
+「以某个角色的身份」打开浏览器、发接口请求，而不用在每个用例里手写登录。
+
+- 8 个工作台角色：`sales_rep_a`、`sales_rep_b`、`ops_lead`、`site_head`、`member_manager`、`front_desk`、`finance`、`admin`
+- 小程序会员身份：`mini_member(certified=True/False)`，走**测试环境专用**登录接口，不走真实微信授权
+- 登录态缓存到 `.auth/<role>.json`（已进 `.gitignore`），过期自动重登
+- 日志里 token 只打印前 6 位
+
+所有账号、会所、会员都是虚构数据，仓库内不含任何真实个人信息、企业名称或客户名称。
+
+---
+
+## 1. 依赖
+
+| 组件 | 版本 | 用途 |
+| --- | --- | --- |
+| Python | 3.11+ | 夹具与桩后端 |
+| FastAPI / uvicorn / pydantic | 0.115.6 / 0.34.0 / 2.10.4 | 桩后端（被夹具调用） |
+| httpx | 0.27.2 | 夹具的 Bearer 客户端 |
+| pytest | 8.4.2 | 用例运行器 |
+| playwright（Python） | 1.64.1 | 浏览器上下文与 storageState |
+| Node.js | 22.18+ / 24+ | 跑小程序端夹具自测（Node 内置 TS 类型剥离） |
+| TypeScript | 5.9.x（devDependency） | 小程序端夹具类型检查 |
+
+不需要 PostgreSQL、Redis 或任何外部服务：本单是夹具基础设施，桩后端把身份相关的 8 个接口
+在进程内实现，夹具对外契约（Bearer token + 角色）与真实 S2-IAM 一致。
+
+```bash
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+npm install          # 仅小程序端夹具自测需要
+```
+
+## 2. 运行与测试
+
+```bash
+# 一条命令跑完：pytest + 小程序端 node --test，并刷新 docs/checks 下的证据
+python scripts/run_checks.py
+
+# 只跑 Python 夹具用例（会自己拉起桩后端，端口随机）
+python -m pytest -v
+
+# 只跑小程序端夹具自测（需要先起一个桩后端）
+python scripts/run_stub.py --ready-file .stub.json
+$env:MS_STUB_BASE = (Get-Content .stub.json | ConvertFrom-Json).base_url   # PowerShell
+node --test mini/tests/
+```
+
+预期输出：pytest 全绿（末行形如 `33 passed`），node `--test` 全绿（`pass 9`），
+`docs/checks/summary.json` 里 `pytest_exit=0`、`node_test_exit=0`。
+
+## 3. 目录结构
+
+```text
+app/                    桩后端（虚构数据的 FastAPI 实现）
+  main.py               /api/auth/login、/api/me、/api/mini/*、/api/test/tokens
+  seed.py               8 个角色账号 + 2 个会员的虚构种子数据
+  security.py           HMAC token 签发/校验、token_preview（只暴露 6 位）
+  settings.py           只从环境变量读配置（MS_ENV / MS_TOKEN_SECRET / MS_TEST_PASSWORD）
+  store.py              会话登记与吊销（内存版，仅桩后端）
+  static/index.html     浏览器上下文里被打开的最小页面，用 localStorage token 调 /api/me
+scripts/
+  run_stub.py           在随机回环端口启动桩后端，写出 ready 文件（不含密钥）
+  run_checks.py         一键复现：pytest → node --test → docs/checks/summary.json
+tests/
+  conftest.py           as_role / mini_member 夹具、AuthStore、storageState 缓存与重登
+  test_roles_me.py      AC1：8 角色各一条用例
+  test_cache_reuse.py   AC2：过期 token 自动重登；有效缓存复用；吊销后重登
+  test_mini_member.py   AC4：未认证/已认证会员的认证状态
+  test_env_isolation.py 测试环境专用接口在 prod 环境 404
+  test_repo_hygiene.py  AC3：.auth/ 进 .gitignore、仓库内无 Bearer 长串
+  test_log_masking.py   token 只打印前 6 位
+  test_evidence_matrix.py 生成 docs/checks/role-matrix.json
+mini/
+  src/session.ts        小程序端夹具：loginMiniMember / createMiniApi / maskToken
+  tests/fixture.test.ts 小程序端夹具自测（node --test）
+docs/checks/            测试日志与机器可读证据（本仓库内实际产出）
+```
+
+## 4. 夹具怎么用
+
+```python
+def test_example(as_role, mini_member):
+    session = as_role("sales_rep_a")      # BrowserContext + httpx.Client
+    assert session.api_me()["role"] == "sales_rep_a"
+    page = session.new_page()             # 已带登录态
+    page.goto(session.base_url + "/")
+
+    member = mini_member(certified=False)
+    assert member.certification()["certified"] is False
+```
+
+`as_role(role)` 返回的 `AuthSession` 上有：
+
+| 成员 | 含义 |
+| --- | --- |
+| `context` | Playwright `BrowserContext`，已注入 `storageState` |
+| `client` | `httpx.Client`，`Authorization` 头带 Bearer token |
+| `token` / `preview` | 原始 token / 只含前 6 位的预览 |
+| `storage_state_path` | `.auth/<role>.json` |
+| `source` | `cache` 或 `login:<原因>`，用例可断言走了哪条路 |
+| `api_me()` / `request()` | 便捷方法；`request()` 遇 401 会自动重登一次 |
+
+### 缓存与过期规则
+
+1. `.auth/<role>.json` 存在、`origin` 与当前桩地址一致、且 `exp` 距今 > 30 秒 → 直接复用，不登录。
+2. 文件不存在 / token 解不开 / `origin` 不一致 / `exp` 已过或不足 30 秒 → **先登录再交付**，用例拿不到死 token。
+3. 服务端 401（例如会话被吊销）→ `request()` 就地重登一次并重试，`.auth/` 同步刷新。
+
+### 新增角色（三步）
+
+1. `app/seed.py`：往 `ACCOUNT_SEEDS` 里加一条 `AccountSeed(id, username, role, display_name, site_id, scopes)`。
+2. `tests/conftest.py`：把角色名加进 `ROLES` 元组。
+3. `tests/test_roles_me.py`：往 `role_under_test` 的参数列表里加同一个名字（一条用例即可覆盖）。
+
+不需要改登录流程：桩后端按 `role` 查种子数据签发 token，夹具按 `role` 拼 `.auth/<role>.json`。
+
+## 5. 小程序端夹具
+
+```ts
+import { loginMiniMember, createMiniApi } from "./mini/src/session";
+
+const session = await loginMiniMember({ baseUrl, certified: false });
+const body = await createMiniApi(session).certification();
+// body.certified === false
+```
+
+它只调 `POST /api/mini/auth/exchange`（测试环境专用），**不调 `wx.login`**，也不接受任何微信授权码；
+`mini/tests/pattern.test.ts` 会静态检查这一点（源码出现 `wx.login` 即失败）。
+
+## 6. 与相邻工单的对接点（mock 位置）
+
+| 本单夹具 | 现在指向 | 真实系统接入位置 |
+| --- | --- | --- |
+| `POST /api/auth/login` | `app/main.py` 桩实现 | S2-IAM 账号密码登录（返回同一组字段：`token`/`expires_at`/`role`/`org_id`/`site_id`） |
+| `GET /api/me` | 同上 | S2-IAM 的当前用户接口；夹具只依赖 `role`、`account_id`、`org_id`、`site_id` 四个字段 |
+| `POST /api/auth/logout` | 同上 | S2-IAM 会话吊销 |
+| `POST /api/mini/auth/exchange` | 桩里仅在 `MS_ENV=test` 存在 | 小程序端会员登录服务；生产构建必须**不注册**该路由（`tests/test_env_isolation.py` 用 `MS_ENV=prod` 进程验证 404） |
+| `GET /api/mini/member/certification` | 同上 | 会员认证状态服务；夹具依赖 `certified`、`status`、`verified_at` |
+| `POST /api/test/tokens` | 桩里仅在 `MS_ENV=test` 存在 | 无生产对应物；只为 AC2 造「已过期的真签名 token」 |
+
+接入真实后端时只改 `tests/conftest.py` 里的 `AuthStore._post()` 与两个路径常量，用例与断言不用动。
+
+## 7. 证据
+
+`python scripts/run_checks.py` 会在 `docs/checks/` 下生成：
+
+| 文件 | 内容 |
+| --- | --- |
+| `pytest.log` | 全量 pytest 输出（含每条用例名与结果） |
+| `mini-node-test.log` | 小程序端 `node --test` 输出 |
+| `role-matrix.json` / `role-assertions.log` | 8 角色 + 2 会员的期望/实测角色、token 前缀、缓存来源 |
+| `stub-test.log` / `stub-prod.log` | 两个桩后端进程日志（含 token 预览，仅 6 位） |
+| `summary.json` | 两次运行的退出码与时间戳 |
+
+## 8. 已知限制
+
+- 桩后端是进程内的虚构实现，不连数据库；它验证的是「夹具契约」，不是业务规则。
+- `.auth/` 里的 token 是桩后端用进程级随机密钥签的，进程重启后旧缓存必然失效并触发一次重登，这是预期行为。
+- 小程序端夹具只覆盖登录换 session 与认证状态读取；小程序页面渲染、组件交互不在本单范围。

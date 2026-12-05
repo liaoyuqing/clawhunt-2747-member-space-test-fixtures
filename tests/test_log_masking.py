@@ -16,7 +16,7 @@ def test_token_preview_keeps_six_characters() -> None:
 
 
 def test_token_preview_does_not_reveal_short_tokens() -> None:
-    assert token_preview("abcde") == "abcde..."
+    assert token_preview("abcde") == "abcde...(5 chars)"
     assert token_preview("") == "<none>"
 
 

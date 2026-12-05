@@ -8,8 +8,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { createMemoryStorage, createMiniApi, loginMiniMember, maskToken, readToken, saveSession, testLoginCode } from "../src/session";
-import type { MiniSession } from "../src/types";
+import { createMemoryStorage, createMiniApi, loginMiniMember, maskToken, readToken, saveSession, testLoginCode } from "../src/session.ts";
+import type { MiniSession } from "../src/types.ts";
 
 const BASE = process.env.MS_STUB_BASE ?? "";
 const skip = BASE ? false : "MS_STUB_BASE is not set";
