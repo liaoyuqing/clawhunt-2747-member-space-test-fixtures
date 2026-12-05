@@ -48,7 +48,7 @@ $env:MS_STUB_BASE = (Get-Content .stub.json | ConvertFrom-Json).base_url   # Pow
 node --test mini/tests/
 ```
 
-预期输出：pytest 全绿（末行形如 `33 passed`），node `--test` 全绿（`pass 9`），
+预期输出：pytest 全绿（末行形如 `38 passed`），node `--test` 全绿（`pass 9`），
 `docs/checks/summary.json` 里 `pytest_exit=0`、`node_test_exit=0`。
 
 ## 3. 目录结构
@@ -145,7 +145,9 @@ const body = await createMiniApi(session).certification();
 
 ## 7. 证据
 
-`python scripts/run_checks.py` 会在 `docs/checks/` 下生成：
+`python scripts/run_checks.py` 会在 `docs/checks/` 下生成；另有三个可单独运行的取证脚本：
+`scripts/cache_across_processes.py`（跨进程缓存复用）、`scripts/three_runs.py`（连续三次冷缓存）、
+`scripts/capture_evidence.py` + `scripts/mini_states.py`（截图与状态快照）。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -153,7 +155,12 @@ const body = await createMiniApi(session).certification();
 | `mini-node-test.log` | 小程序端 `node --test` 输出 |
 | `role-matrix.json` / `role-assertions.log` | 8 角色 + 2 会员的期望/实测角色、token 前缀、缓存来源 |
 | `stub-test.log` / `stub-prod.log` | 两个桩后端进程日志（含 token 预览，仅 6 位） |
-| `summary.json` | 两次运行的退出码与时间戳 |
+| `summary.json` | 一次完整运行的三段退出码与时间戳 |
+| `three-runs.json` / `run-1..3.log` | 连续三次冷缓存全量运行的逐次日志与退出码（run-1..3 均为 exit 0） |
+| `cache-across-processes.log` | 缓存跨进程复用证明：run1 是 `source=login`、run2 是 `source=cache`，且 run2 的 `login_count=0` |
+| `ac-states.log` / `mini-member-states.log` | 8 角色 + 2 会员的实测状态快照 |
+| `screenshots/role-*.png` | 8 个角色的浏览器上下文渲染截图（每个上下文都从 `.auth/<role>.json` 复原） |
+| `ac3-bearer-scan.log` | AC3 的仓库扫描结果：`bearer_literal_hits=0`、`credential_hits=0`、`auth_dir_in_gitignore=true` |
 
 ## 8. 已知限制
 
