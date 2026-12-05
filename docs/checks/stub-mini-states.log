@@ -1,15 +1,15 @@
-# stub env=test started 2026-12-05T13:05:44
-{"event": "ready", "base_url": "http://127.0.0.1:59781", "env": "test", "pid": 8368}
-INFO:     Started server process [8368]
+# stub env=test started 2026-12-05T15:03:43
+INFO:     Started server process [30924]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:59781 (Press CTRL+C to quit)
-INFO:     127.0.0.1:59785 - "GET /healthz HTTP/1.1" 200 OK
-2026-12-05 13:05:48,147 INFO member_space.stub issued mini_member token for member-1001 -> eyJleH...(272 chars)
-2026-12-05 13:05:48,147 INFO member_space.stub mini exchange for member-1001 -> eyJleH...(272 chars)
-INFO:     127.0.0.1:59791 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59791 - "GET /api/mini/member/certification HTTP/1.1" 200 OK
-2026-12-05 13:05:48,914 INFO member_space.stub issued mini_member token for member-1002 -> eyJleH...(272 chars)
-2026-12-05 13:05:48,914 INFO member_space.stub mini exchange for member-1002 -> eyJleH...(272 chars)
-INFO:     127.0.0.1:59798 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59798 - "GET /api/mini/member/certification HTTP/1.1" 200 OK
+INFO:     Uvicorn running on http://127.0.0.1:51651 (Press CTRL+C to quit)
+{"event": "ready", "base_url": "http://127.0.0.1:51651", "env": "test", "pid": 30924}
+INFO:     127.0.0.1:51295 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-05 15:03:45,436 INFO member_space.stub issued mini_member token for member-1001 -> eyJleH...
+2026-12-05 15:03:45,436 INFO member_space.stub mini exchange for member-1001 -> eyJleH...
+INFO:     127.0.0.1:49317 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49317 - "GET /api/mini/member/certification HTTP/1.1" 200 OK
+2026-12-05 15:03:45,683 INFO member_space.stub issued mini_member token for member-1002 -> eyJleH...
+2026-12-05 15:03:45,683 INFO member_space.stub mini exchange for member-1002 -> eyJleH...
+INFO:     127.0.0.1:49318 - "POST /api/mini/auth/exchange HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49318 - "GET /api/mini/member/certification HTTP/1.1" 200 OK

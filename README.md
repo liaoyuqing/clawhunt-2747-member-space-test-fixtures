@@ -6,7 +6,7 @@
 - 8 个工作台角色：`sales_rep_a`、`sales_rep_b`、`ops_lead`、`site_head`、`member_manager`、`front_desk`、`finance`、`admin`
 - 小程序会员身份：`mini_member(certified=True/False)`，走**测试环境专用**登录接口，不走真实微信授权
 - 登录态缓存到 `.auth/<role>.json`（已进 `.gitignore`），过期自动重登
-- 日志里 token 只打印前 6 位
+- 日志里 token 只打印前 6 位（输出形如 `eyJleH...`，不输出长度、不输出任何其它 token 信息）
 
 所有账号、会所、会员都是虚构数据，仓库内不含任何真实个人信息、企业名称或客户名称。
 
@@ -84,7 +84,7 @@ tests/
   test_mini_member.py   AC4：未认证/已认证会员的认证状态
   test_env_isolation.py 测试环境专用接口在 prod 环境 404
   test_repo_hygiene.py  AC3：.auth/ 进 .gitignore、仓库内无 Bearer 长串
-  test_log_masking.py   token 只打印前 6 位
+  test_log_masking.py   token 只打印前 6 位（且不输出长度）
   test_evidence_matrix.py 生成 docs/checks/role-matrix.json
 mini/
   src/session.ts        小程序端夹具：loginMiniMember / createMiniApi / maskToken
@@ -111,7 +111,7 @@ def test_example(as_role, mini_member):
 | --- | --- |
 | `context` | Playwright `BrowserContext`，已注入 `storageState` |
 | `client` | `httpx.Client`，`Authorization` 头带 Bearer token |
-| `token` / `preview` | 原始 token / 只含前 6 位的预览 |
+| `token` / `preview` | 原始 token / 只含前 6 位的预览（前缀 + `...`，不含长度） |
 | `storage_state_path` | `.auth/<role>.json` |
 | `source` | `cache` 或 `login:<原因>`，用例可断言走了哪条路 |
 | `api_me()` / `request()` | 便捷方法；`request()` 遇 401 会自动重登一次 |
@@ -187,6 +187,6 @@ const body = await createMiniApi(session).certification();
 - `.auth/` 里的 token 是桩后端用进程级随机密钥签的，进程重启后旧缓存必然失效并触发一次重登，这是预期行为。
 - 小程序端夹具只覆盖登录换 session 与认证状态读取；小程序页面渲染、组件交互不在本单范围。
 - 浏览器侧能力（storageState 复原、页面渲染截图）在本机 Playwright/Chromium 上真跑通过；无浏览器的机器上 pytest 会对浏览器相关断言跳过而不是伪造通过。
-- `docs/checks/` 下的日志是取证产物，其中的 token 一律只出现前 6 位（`eyJleH...`），完整 token 从未落盘。
+- `docs/checks/` 下的日志是取证产物，其中的 token 一律只出现前 6 位（`eyJleH...`，不含长度），完整 token 从未落盘。
 - AC3 的文件扫描优先用 `git ls-files`；下载匿名 tar.gz 的审核者没有 `.git`，此时自动退化为目录遍历（跳过 `.git/node_modules/__pycache__/.pytest_cache/.auth`），扫描结论不依赖是否有 git 元数据。
 - 桩进程启动时写的 `docs/checks/*.ready.json` 握手快照只含 `127.0.0.1` 上的临时端口与进程号（不含 token 或密钥），且已被 `.gitignore` 排除，不会进入仓库；`python scripts/run_checks.py` 在本地重跑后会重新生成。

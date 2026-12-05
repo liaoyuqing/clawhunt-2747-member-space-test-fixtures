@@ -91,10 +91,13 @@ def decode_token(
 
 
 def mask_token(token: str) -> str:
-    """Only ever log the first six characters of a token."""
+    """Only ever log the first six characters of a token.
+
+    The length is not printed either: the log carries the prefix only.
+    """
     if not token:
         return "<empty>"
-    return token[:6] + "...(" + str(len(token)) + " chars)"
+    return token[:6] + "..."
 
 
 def parse_authorization(header: str | None) -> str:

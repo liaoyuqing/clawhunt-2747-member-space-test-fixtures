@@ -17,10 +17,11 @@ export function testLoginCode(certified: boolean): string {
 }
 
 export function maskToken(token: string): string {
+  // First six characters only: the length is not printed either.
   if (!token) {
     return "<none>";
   }
-  return token.slice(0, 6) + "...(" + String(token.length) + " chars)";
+  return token.slice(0, 6) + "...";
 }
 
 function trimBase(baseUrl: string): string {

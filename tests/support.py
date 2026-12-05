@@ -27,4 +27,7 @@ def gap_finder() -> re.Pattern[str]:
 
 
 def mask(token: str) -> str:
-    return token[:6] + "..." + "(" + str(len(token)) + " chars)"
+    """Same rule as the fixture preview: first six characters, nothing else."""
+    if not token:
+        return "<none>"
+    return token[:6] + "..."

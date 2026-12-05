@@ -49,6 +49,6 @@ tests/test_repo_hygiene.py::test_no_bearer_literal_in_tracked_text PASSED [ 94%]
 tests/test_repo_hygiene.py::test_no_platform_or_github_token_literals PASSED [ 97%]
 tests/test_repo_hygiene.py::test_gitignore_keeps_run_artifacts_out PASSED [100%]
 
-============================= 38 passed in 32.11s =============================
+============================= 38 passed in 32.99s =============================
 
-exit=0 elapsed=33.7s
+exit=0 elapsed=35.0s

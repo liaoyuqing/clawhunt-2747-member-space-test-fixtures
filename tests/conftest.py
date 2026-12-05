@@ -64,10 +64,13 @@ def _log(message: str) -> None:
 
 
 def token_preview(token: str) -> str:
-    """First six characters only - the one and only way a token is logged."""
+    """First six characters only - the one and only way a token is logged.
+
+    Nothing else about the token is printed: not the length, not a checksum.
+    """
     if not token:
         return "<none>"
-    return token[:6] + "..." + "(" + str(len(token)) + " chars)"
+    return token[:6] + "..."
 
 
 def _payload(token: str) -> dict[str, Any]:

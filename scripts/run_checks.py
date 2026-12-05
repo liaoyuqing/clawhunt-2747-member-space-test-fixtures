@@ -19,9 +19,19 @@ ROOT = Path(__file__).resolve().parents[1]
 CHECKS = ROOT / "docs" / "checks"
 
 
-def run(argv: list[str], *, log: Path, env: dict[str, str] | None = None) -> int:
-    log.parent.mkdir(parents=True, exist_ok=True)
+def run(argv: list[str], *, log: Path | None, env: dict[str, str] | None = None) -> int:
+    """Run a command. With log=None the output goes to this process' stdout.
+
+    The credential scan writes its own report file, so its stdout must not be
+    redirected into that same file: two writers on one path interleave and
+    duplicate the header lines.
+    """
     started = time.time()
+    if log is None:
+        completed = subprocess.run(argv, cwd=str(ROOT), env=env)
+        print("exit=" + str(completed.returncode) + " elapsed=" + str(round(time.time() - started, 1)) + "s")
+        return completed.returncode
+    log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("w", encoding="utf-8") as handle:
         handle.write("$ " + " ".join(argv) + "\n")
         handle.flush()
@@ -89,7 +99,8 @@ def main() -> int:
             stub.kill()
 
     print("[2b/3] git-tracked credential scan", flush=True)
-    scan_code = run([sys.executable, str(ROOT / "scripts" / "scan_tokens.py")], log=scan_log)
+    # log=None: the scan writes docs/checks/ac3-bearer-scan.log itself.
+    scan_code = run([sys.executable, str(ROOT / "scripts" / "scan_tokens.py")], log=None)
     if scan_code != 0:
         print("credential scan reported findings; see " + str(scan_log), file=sys.stderr)
 

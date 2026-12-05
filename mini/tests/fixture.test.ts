@@ -47,9 +47,9 @@ test("测试登录码只认桩后端种下的两组，微信 code 一律 401", {
 test("token 只以六位前缀出现在日志里", { skip }, async () => {
   const session = await loginMiniMember({ baseUrl: BASE, certified: false });
   const preview = maskToken(session.token);
-  assert.match(preview, /^.{6}\.\.\.\(\d+ chars\)$/);
+  assert.match(preview, /^.{6}\.\.\.$/);
   assert.ok(!preview.includes(session.token));
-  assert.equal(preview.length < session.token.length + 16, true);
+  assert.equal(preview.length < session.token.length, true);
 });
 
 test("会话可写入小程序 storage 并从 storage 复原", { skip }, async () => {
