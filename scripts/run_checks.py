@@ -107,6 +107,9 @@ def main() -> int:
     if scan_code != 0:
         print("credential scan reported findings; see " + str(scan_log), file=sys.stderr)
 
+    print("[2c/3] sanitize published logs", flush=True)
+    sanitize_code = run([sys.executable, str(ROOT / "scripts" / "sanitize_logs.py")], log=None)
+
     print("[3/3] summary", flush=True)
     summary = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -114,6 +117,7 @@ def main() -> int:
         "pytest_exit": pytest_code,
         "node_test_exit": node_code,
         "scan_exit": scan_code,
+        "sanitize_exit": sanitize_code,
         "logs": {
             "pytest": "docs/checks/pytest.log",
             "node": "docs/checks/mini-node-test.log",
@@ -121,7 +125,7 @@ def main() -> int:
         },
     }
     (CHECKS / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    return 0 if pytest_code == 0 and node_code == 0 and scan_code == 0 else 1
+    return 0 if pytest_code == 0 and node_code == 0 and scan_code == 0 and sanitize_code == 0 else 1
 
 
 if __name__ == "__main__":

@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-05T15:15:23",
+  "generated_at": "2026-12-05T15:38:07",
   "python": "3.11.9",
   "pytest_exit": 0,
   "node_test_exit": 0,
   "scan_exit": 0,
+  "sanitize_exit": 0,
   "logs": {
     "pytest": "docs/checks/pytest.log",
     "node": "docs/checks/mini-node-test.log",

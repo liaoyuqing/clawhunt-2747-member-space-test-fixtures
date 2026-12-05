@@ -10,5 +10,8 @@ long_opaque_runs=0
 auth_dir_in_gitignore=true
 auth_artifacts_tracked=0
 result=pass
-exit=0 elapsed=0.3s
+exit=0 elapsed=0.2s
+[2c/3] sanitize published logs
+sanitized=pytest.log
+exit=0 elapsed=0.1s
 [3/3] summary

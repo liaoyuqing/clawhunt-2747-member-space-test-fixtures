@@ -1,11 +1,11 @@
-# stub env=test started 2026-12-05T15:13:03
-INFO:     Started server process [26248]
+# stub env=test started 2026-12-05T15:35:42
+INFO:     Started server process [1168]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:52911 (Press CTRL+C to quit)
-{"event": "ready", "base_url": "http://127.0.0.1:52911", "env": "test", "pid": 26248}
-INFO:     127.0.0.1:52915 - "GET /healthz HTTP/1.1" 200 OK
-2026-12-05 15:13:07,093 INFO member_space.stub issued user token for acct-sales-a -> eyJleH...
-INFO:     127.0.0.1:52919 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52927 - "GET /api/me HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64349 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     Uvicorn running on http://127.0.0.1:59142 (Press CTRL+C to quit)
+{"event": "ready", "base_url": "http://127.0.0.1:59142", "env": "test", "pid": 1168}
+INFO:     127.0.0.1:59145 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-05 15:35:45,238 INFO member_space.stub issued user token for acct-sales-a -> eyJleH...
+INFO:     127.0.0.1:64761 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64763 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64769 - "GET /api/me HTTP/1.1" 200 OK

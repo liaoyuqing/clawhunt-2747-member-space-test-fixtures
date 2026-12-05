@@ -56,7 +56,8 @@ node --test mini/tests/
 ```
 
 预期输出：pytest 全绿（末行形如 `38 passed`），node `--test` 全绿（`pass 9`），
-`docs/checks/summary.json` 里 `pytest_exit=0`、`node_test_exit=0`。
+`docs/checks/summary.json` 里 `pytest_exit=0`、`node_test_exit=0`、`scan_exit=0`、`sanitize_exit=0`。
+日志在写盘前会被 `scripts/sanitize_logs.py` 清洗，本机绝对路径与用户名一律替换为占位符。
 
 ## 3. 目录结构
 
@@ -72,6 +73,7 @@ scripts/
   run_stub.py           在随机回环端口启动桩后端，写出 ready 文件（不含密钥）
   run_checks.py         一键复现：pytest → node --test → 凭证扫描 → docs/checks/summary.json
   scan_tokens.py        AC3 独立扫描：只扫 git 跟踪的文本，查 Bearer 长串与凭证前缀
+  sanitize_logs.py      发布前清洗证据日志（抹掉本机绝对路径与用户名），已接进 run_checks
   cache_probe.py        单次进程：登录或复用缓存后退出（跨进程取证用）
   cache_across_processes.py  两个独立进程证明 .auth 缓存跨进程复用
   three_runs.py         连续三次冷缓存跑 run_checks，写 three-runs.json
