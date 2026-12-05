@@ -29,6 +29,13 @@ LOG_NAMES = (
     "run-1.log",
     "run-2.log",
     "run-3.log",
+    "ac3-bearer-scan.log",
+    "ac-states.log",
+    "role-assertions.log",
+    "mini-member-states.log",
+    "summary.json",
+    "three-runs.json",
+    "role-matrix.json",
 )
 
 ABS_PATH = re.compile(r"[A-Za-z]:\\[^\r\n\"']*")

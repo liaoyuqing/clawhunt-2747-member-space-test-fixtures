@@ -1,9 +1,12 @@
 # run 3 cold cache
 [1/3] python -m pytest
 [2/3] node --test mini
-[2b/3] git-tracked credential scan
+[2b/3] sanitize published logs
+sanitized=pytest.log
+exit=0 elapsed=0.2s
+[2c/3] git-tracked credential scan
 check=ac3-repository-hygiene
-tracked_text_files=58
+tracked_text_files=59
 bearer_literal_hits=0
 credential_hits=0
 long_opaque_runs=0
@@ -11,7 +14,4 @@ auth_dir_in_gitignore=true
 auth_artifacts_tracked=0
 result=pass
 exit=0 elapsed=0.3s
-[2c/3] sanitize published logs
-sanitized=pytest.log
-exit=0 elapsed=0.2s
 [3/3] summary

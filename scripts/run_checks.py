@@ -101,14 +101,16 @@ def main() -> int:
         except subprocess.TimeoutExpired:
             stub.kill()
 
-    print("[2b/3] git-tracked credential scan", flush=True)
+    # Sanitize first: the credential scan must judge the bytes that are
+    # actually published, not the raw ones with the runner's absolute paths.
+    print("[2b/3] sanitize published logs", flush=True)
+    sanitize_code = run([sys.executable, str(ROOT / "scripts" / "sanitize_logs.py")], log=None)
+
+    print("[2c/3] git-tracked credential scan", flush=True)
     # log=None: the scan writes docs/checks/ac3-bearer-scan.log itself.
     scan_code = run([sys.executable, str(ROOT / "scripts" / "scan_tokens.py")], log=None)
     if scan_code != 0:
         print("credential scan reported findings; see " + str(scan_log), file=sys.stderr)
-
-    print("[2c/3] sanitize published logs", flush=True)
-    sanitize_code = run([sys.executable, str(ROOT / "scripts" / "sanitize_logs.py")], log=None)
 
     print("[3/3] summary", flush=True)
     summary = {

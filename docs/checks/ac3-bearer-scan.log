@@ -1,5 +1,5 @@
 check=ac3-repository-hygiene
-tracked_text_files=58
+tracked_text_files=59
 bearer_literal_hits=0
 credential_hits=0
 long_opaque_runs=0
@@ -52,6 +52,7 @@ per-file:
   scripts/mini_states.py bearer=0 cred=0 opaque=0
   scripts/run_checks.py bearer=0 cred=0 opaque=0
   scripts/run_stub.py bearer=0 cred=0 opaque=0
+  scripts/sanitize_logs.py bearer=0 cred=0 opaque=0
   scripts/scan_tokens.py bearer=0 cred=0 opaque=0
   scripts/three_runs.py bearer=0 cred=0 opaque=0
   tests/__init__.py bearer=0 cred=0 opaque=0
